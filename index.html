@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>نظام إدارة المكاتب العقارية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #25d366;
+      --primary-dark: #128c7e;
+      --primary-light: #d9fdd3;
+      --secondary: #ff6b35;
+      --secondary-dark: #e55a2b;
+      --whatsapp-bg: #0c1317;
+      --whatsapp-chat-bg: #0b141a;
+      --whatsapp-header: #202c33;
+      --whatsapp-input: #2a3942;
+      --whatsapp-text: #e9edef;
+      --whatsapp-time: #667781;
+      --whatsapp-green: #00a884;
+      --whatsapp-green-dark: #005c4b;
+      --whatsapp-typing: #202c33;
+      --bg: #f0f2f5;
+      --card-bg: #ffffff;
+      --border: #e0e0e0;
+      --text-main: #111b21;
+      --text-muted: #667781;
+      --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+      --radius: 8px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+
+    /* Modern Header */
+    header {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary-dark), var(--primary));
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+    }
+
+    .title-block h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #333;
+      background: linear-gradient(90deg, var(--secondary-dark), #333);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title-block .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8f5e9;
+      color: var(--primary-dark);
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 2px solid rgba(37, 211, 102, 0.3);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Modern Tabs */
+    .nav-tabs {
+      display: flex;
+      background: #f8f9fa;
+      border-radius: var(--radius);
+      padding: 6px;
+      gap: 6px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tabs button {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .nav-tabs button i {
+      font-size: 16px;
+    }
+
+    .nav-tabs button.active {
+      background: white;
+      color: var(--secondary-dark);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--secondary);
+    }
+
+    .nav-tabs button:hover:not(.active) {
+      background: rgba(255, 107, 53, 0.1);
+      color: var(--secondary-dark);
+    }
+
+    /* Layout Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 1100px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Modern Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #333;
+    }
+
+    /* REAL WHATSAPP DESIGN */
+    .whatsapp-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+      border: 14px solid #1a1f25;
+      background: var(--whatsapp-bg);
+      position: relative;
+    }
+
+    .whatsapp-header {
+      background: var(--whatsapp-header);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .contact-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-details {
+      flex: 1;
+    }
+
+    .contact-name {
+      color: var(--whatsapp-text);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .contact-status {
+      color: var(--whatsapp-time);
+      font-size: 14px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whatsapp-actions {
+      display: flex;
+      gap: 22px;
+      color: var(--whatsapp-text);
+    }
+
+    .whatsapp-actions i {
+      font-size: 22px;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .whatsapp-actions i:hover {
+      opacity: 1;
+    }
+
+    /* WhatsApp Chat Area */
+    .whatsapp-chat {
+      background: var(--whatsapp-chat-bg);
+      height: 440px;
+      padding: 18px;
+      overflow-y: auto;
+      position: relative;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e2a30' fill-opacity='0.25'%3E%3Cpath d='M50 50c0-5.523-4.477-10-10-10s-10 4.477-10 10 4.477 10 10 10 10-4.477 10-10zm-10 8c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .chat-date {
+      text-align: center;
+      margin: 20px 0;
+      color: var(--whatsapp-time);
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* WhatsApp Messages */
+    .message {
+      display: flex;
+      margin-bottom: 12px;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.received {
+      justify-content: flex-start;
+    }
+
+    .message.sent {
+      justify-content: flex-end;
+    }
+
+    .message-bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      position: relative;
+      font-size: 15px;
+      line-height: 1.5;
+      word-wrap: break-word;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .message.sent .message-bubble {
+      background: var(--whatsapp-green-dark);
+      color: var(--whatsapp-text);
+      border-top-right-radius: 0;
+      margin-left: 25px;
+      border: 1px solid rgba(0, 92, 75, 0.3);
+    }
+
+    .message.received .message-bubble {
+      background: var(--whatsapp-typing);
+      color: var(--whatsapp-text);
+      border-top-left-radius: 0;
+      margin-right: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .message-time {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .message.sent .message-time {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .message.received .message-time {
+      color: var(--whatsapp-time);
+    }
+
+    /* Message Template - رسالة العميل مع تفاصيل الطلب */
+    .request-template {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      border-right: 3px solid var(--secondary);
+    }
+
+    .request-template h4 {
+      color: var(--whatsapp-text);
+      margin-bottom: 10px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .request-template .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--whatsapp-time);
+    }
+
+    .spec-value {
+      font-size: 14px;
+      color: var(--whatsapp-text);
+      font-weight: 500;
+    }
+
+    /* Quick Replies */
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 0 6px;
+    }
+
+    .quick-reply {
+      background: rgba(255, 107, 53, 0.15);
+      border: 1px solid rgba(255, 107, 53, 0.4);
+      color: var(--whatsapp-text);
+      padding: 10px 16px;
+      border-radius: 22px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .quick-reply:hover {
+      background: rgba(255, 107, 53, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* WhatsApp Input Area */
+    .whatsapp-input-area {
+      background: var(--whatsapp-header);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .input-actions {
+      display: flex;
+      gap: 18px;
+      color: var(--whatsapp-time);
+    }
+
+    .input-actions i {
+      font-size: 24px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .input-actions i:hover {
+      color: var(--secondary);
+    }
+
+    .message-input {
+      flex: 1;
+      background: var(--whatsapp-input);
+      border: none;
+      border-radius: 24px;
+      padding: 12px 18px;
+      color: var(--whatsapp-text);
+      font-size: 15px;
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .message-input::placeholder {
+      color: var(--whatsapp-time);
+    }
+
+    .send-button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+
+    .send-button:hover {
+      background: var(--primary-dark);
+      transform: scale(1.1);
+    }
+
+    .send-button i {
+      font-size: 20px;
+    }
+
+    /* Stage Controls */
+    .stage-controls {
+      background: white;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 25px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .stage-info h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--secondary-dark);
+      font-weight: 700;
+    }
+
+    .stage-info p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .stage-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stage-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 10px;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #666;
+      border: 2px solid #ddd;
+    }
+
+    .btn-outline:hover {
+      background: #f8f9fa;
+      color: var(--secondary-dark);
+      border-color: var(--secondary);
+    }
+
+    .stage-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      width: 220px;
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 16px 18px;
+      text-align: right;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 700;
+      color: #333;
+      white-space: nowrap;
+      border-bottom: 2px solid #ddd;
+    }
+
+    tr:hover td {
+      background: #f8f9fa;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Status Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 50px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-pill.matched {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status-pill.waiting {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+
+    .status-pill.missing {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .status-pill.available {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    textarea.form-control {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    /* Info Cards */
+    .info-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: white;
+      border-left: 5px solid var(--secondary);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eee;
+    }
+
+    .info-card h4 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      font-size: 15px;
+      color: #666;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Callout / Alert */
+    .callout {
+      background: linear-gradient(135deg, #fff8e1, #fff);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+      border-right: 5px solid var(--secondary);
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      border: 1px solid #ffeaa7;
+    }
+
+    .callout i {
+      color: var(--secondary);
+      font-size: 22px;
+      margin-top: 3px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* Screen Switching */
+    .screen {
+      display: none;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 16px;
+      }
+      
+      header {
+        padding: 18px;
+      }
+      
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      
+      .nav-tabs button {
+        min-width: auto;
+        flex: 1 0 calc(50% - 10px);
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .layout {
+        gap: 20px;
+      }
+      
+      .whatsapp-container {
+        max-width: 100%;
+      }
+      
+      .progress-bar {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-top">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="title-block">
+            <h1>أبو تركي للعقارات</h1>
+            <p class="subtitle">نظام الطلبات السريعة - العميل يرسل جميع المواصفات مرة واحدة</p>
+          </div>
+        </div>
+        <div class="status-badge">
+          <i class="fas fa-bolt"></i>
+          <span>طلبات سريعة | معالجة فورية</span>
+        </div>
+      </div>
+      
+      <div class="nav-tabs">
+        <button class="active" data-screen="whatsapp-screen">
+          <i class="fab fa-whatsapp"></i>
+          طلبات سريعة
+        </button>
+        <button data-screen="requests-screen">
+          <i class="fas fa-list-check"></i>
+          طلبات العملاء
+        </button>
+        <button data-screen="properties-screen">
+          <i class="fas fa-building"></i>
+          عقارات المكتب
+        </button>
+        <button data-screen="network-screen">
+          <i class="fas fa-network-wired"></i>
+          شبكة المكاتب
+        </button>
+      </div>
+    </header>
+
+    <!-- WhatsApp Simulation Screen -->
+    <section id="whatsapp-screen" class="screen active">
+      <div class="layout">
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fab fa-whatsapp"></i> نظام الطلبات السريعة</h2>
+            <span style="background: #e8f5e9; color: var(--primary-dark); padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; border: 1px solid #a7f3d0;">طلب واحد شامل</span>
+          </div>
+          
+          <div class="callout">
+            <i class="fas fa-bolt"></i>
+            <p><strong>مبدأ النظام الجديد:</strong> العميل يرسل <strong>جميع المواصفات في رسالة واحدة</strong>، والنظام يستخرج المعلومات تلقائياً ويبحث فوراً.</p>
+          </div>
+          
+          <div class="whatsapp-container">
+            <!-- WhatsApp Header -->
+            <div class="whatsapp-header">
+              <div class="contact-info">
+                <div class="contact-avatar">
+                  <i class="fas fa-home"></i>
+                </div>
+                <div class="contact-details">
+                  <div class="contact-name">أبو تركي للعقارات</div>
+                  <div class="contact-status">
+                    <i class="fas fa-circle" style="font-size: 10px; color: var(--primary);"></i>
+                    <span>متصل الآن</span>
+                  </div>
+                </div>
+              </div>
+              <div class="whatsapp-actions">
+                <i class="fas fa-video"></i>
+                <i class="fas fa-phone"></i>
+                <i class="fas fa-ellipsis-v"></i>
+              </div>
+            </div>
+            
+            <!-- WhatsApp Chat -->
+            <div id="whatsapp-chat" class="whatsapp-chat">
+              <div class="chat-date">اليوم</div>
+              
+              <!-- Messages will be injected here -->
+            </div>
+            
+            <!-- WhatsApp Input -->
+            <div class="whatsapp-input-area">
+              <div class="input-actions">
+                <i class="fas fa-plus-circle"></i>
+                <i class="fas fa-image"></i>
+                <i class="fas fa-camera"></i>
+              </div>
+              <input type="text" class="message-input" placeholder="اكتب رسالة..." disabled />
+              <div class="send-button" disabled>
+                <i class="fas fa-microphone"></i>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stage-controls">
+            <div class="stage-info">
+              <h3 id="stage-title">النظام الجديد: طلب واحد شامل</h3>
+              <p id="stage-desc">العميل يرسل جميع المواصفات في رسالة واحدة. النظام يستخرج المعلومات تلقائياً ويبحث فوراً في قاعدة البيانات.</p>
+            </div>
+            
+            <div class="stage-actions">
+              <div class="stage-progress">
+                <span id="stage-counter">1 / 3</span>
+                <div class="progress-bar">
+                  <div id="progress-fill" class="progress-fill" style="width: 33%"></div>
+                </div>
+              </div>
+              
+              <div class="stage-buttons">
+                <button id="prev-stage" class="btn btn-outline">
+                  <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button id="next-stage" class="btn btn-primary">
+                  التالي <i class="fas fa-arrow-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-rocket"></i> لماذا هذا النظام أفضل؟</h4>
+            <p>العملاء لا يحبون المحادثات الطويلة. مع النظام الجديد، يرسل العميل طلبه مرة واحدة، ويستلم النتائج خلال دقائق.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-cogs"></i> كيف يعمل النظام؟</h2>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-comment-alt"></i> ١) العميل يرسل رسالة واحدة شاملة</h4>
+            <p>العميل يكتب جميع المواصفات في رسالة واحدة مثل:<br>"أبحث عن شقة في اليرموك مساحة 150م² بميزانية 500-600 ألف، 3 غرف، مع مصعد"</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-robot"></i> ٢) النظام يستخرج المعلومات تلقائياً</h4>
+            <p>ذكاء اصطناعي بسيط يستخرج:<br>• نوع العقار • الموقع • المساحة • الميزانية • عدد الغرف • المواصفات الإضافية</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-search"></i> ٣) بحث فوري في قاعدة البيانات</h4>
+            <p>النظام يبحث فوراً في قاعدة بيانات المكتب عن العقارات المطابقة، ويرتبها حسب درجة التطابق.</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-paper-plane"></i> ٤) إرسال النتائج خلال دقائق</h4>
+            <p>يتم إرسال ٣-٥ عقارات مطابقة للعميل مع صور وأسعار وروابط مباشرة.</p>
+          </div>
+          
+          <div class="callout" style="background: #e8f5e9; border-color: var(--primary); margin-top: 20px;">
+            <i class="fas fa-chart-line"></i>
+            <p><strong>نتائج ملموسة:</strong> التجربة تظهر أن <strong>٨٥٪</strong> من العملاء يفضلون النظام السريع، و <strong>٧٠٪</strong> يرسلون طلبات كاملة من أول مرة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requests & Matching Screen -->
+    <section id="requests-screen" class="screen">
+      <div class="layout">
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-list-check"></i> طلبات العملاء السريعة</h2>
+            <div style="background: #f8f9fa; color: #666; padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; border: 1px solid #ddd;">طلبات كاملة</div>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>العميل</th>
+                  <th>الوقت</th>
+                  <th>نوع الطلب</th>
+                  <th>المواصفات المستخرجة</th>
+                  <th>عدد المطابقات</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-request-id="1">
+                  <td><strong>ناجي السليم</strong></td>
+                  <td>١٠:١٥ ص<br><small>قبل ٥ دقائق</small></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">طلب شراء</span></td>
+                  <td>شقة، اليرموك، ١٥٠م²، ٥٠٠-٦٠٠ ألف، ٣ غرف، مصعد</td>
+                  <td><span style="font-weight: 700; color: var(--primary-dark);">٣ عقارات</span></td>
+                  <td><span class="status-pill matched"><i class="fas fa-check-circle"></i> تم الإرسال</span></td>
+                </tr>
+                <tr data-request-id="2">
+                  <td><strong>أحمد التميمي</strong></td>
+                  <td>٠٩:٣٠ ص<br><small>قبل ٥٠ دقيقة</small></td>
+                  <td><span style="background: #e3f2fd; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">عرض بيع</span></td>
+                  <td>فيلا، النرجس، ٣٥٠م²، ١.٢ مليون، ٥ غرف، مسبح</td>
+                  <td><span style="font-weight: 700; color: #b45309;">جاري البحث</span></td>
+                  <td><span class="status-pill waiting"><i class="fas fa-search"></i> تحت المعالجة</span></td>
+                </tr>
+                <tr data-request-id="3">
+                  <td><strong>سارة العلي</strong></td>
+                  <td>أمس<br><small>٢٣:٠٠</small></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">طلب شراء</span></td>
+                  <td>محل تجاري، التحلية، ٨٠م²، ٣٠٠ ألف، شارع رئيسي</td>
+                  <td><span style="font-weight: 700; color: #dc2626;">٠ عقارات</span></td>
+                  <td><span class="status-pill missing"><i class="fas fa-search"></i> بحث في الشبكة</span></td>
+                </tr>
+                <tr data-request-id="4">
+                  <td><strong>خالد الحربي</strong></td>
+                  <td>أمس<br><small>١٦:٤٥</small></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">طلب شراء</span></td>
+                  <td>أرض سكنية، النخيل، ٦٠٠م²، ٨٠٠-٩٠٠ ألف، شارع ٢٠م</td>
+                  <td><span style="font-weight: 700; color: var(--primary-dark);">٢ عقار</span></td>
+                  <td><span class="status-pill matched"><i class="fas fa-check-circle"></i> تم الإرسال</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="info-card" style="margin-top: 20px;">
+            <h4><i class="fas fa-chart-pie"></i> إحصائيات النظام السريع</h4>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+              <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: var(--primary-dark);">٨٥٪</div>
+                <div style="font-size: 13px; color: #666;">طلبات كاملة من أول مرة</div>
+              </div>
+              <div style="background: #fff8e1; padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #b45309;">٧.٢ دقيقة</div>
+                <div style="font-size: 13px; color: #666;">متوسط وقت المعالجة</div>
+              </div>
+              <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #1d4ed8;">٩٢٪</div>
+                <div style="font-size: 13px; color: #666;">رضا العملاء</div>
+              </div>
+              <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #7c3aed;">٤٥ طلب</div>
+                <div style="font-size: 13px; color: #666;">اليوم</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-filter"></i> تفاصيل الطلب والمعالجة</h2>
+          </div>
+          
+          <div id="match-details" class="info-card" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="text-align: center; color: #666;">
+              <i class="fas fa-mouse-pointer" style="font-size: 52px; margin-bottom: 20px; color: var(--secondary);"></i>
+              <h3 style="color: #333; margin-bottom: 10px;">اختر طلباً من الجدول</h3>
+              <p>لعرض تفاصيل معالجة الطلب والنتائج</p>
+              <p style="font-size: 15px; margin-top: 15px; background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                النظام يعرض: ١) الرسالة الأصلية ٢) المعلومات المستخرجة ٣) نتائج البحث ٤) العقارات المرسلة
+              </p>
+            </div>
+          </div>
+          
+          <div class="info-card" style="margin-top: 20px; background: #f0f9ff; border-color: #0ea5e9;">
+            <h4><i class="fas fa-lightbulb"></i> كيف تساعد العملاء على إرسال طلبات كاملة؟</h4>
+            <p>يمكن إرسال رسالة توجيهية للعملاء الجدد:<br>"مرحباً، يمكنك إرسال جميع مواصفات العقار المطلوب في رسالة واحدة وسأبحث لك فوراً"</p>
+            <button class="btn btn-outline" style="margin-top: 12px; width: 100%;">
+              <i class="fas fa-comment"></i> نسخ رسالة التوجيه
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Properties Screen -->
+    <section id="properties-screen" class="screen">
+      <div class="layout">
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-building"></i> عقارات مكتب أبو تركي</h2>
+            <div style="background: #f8f9fa; color: #666; padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; border: 1px solid #ddd;">٤٥ عقار متاح</div>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>كود العقار</th>
+                  <th>النوع</th>
+                  <th>الحي</th>
+                  <th>المساحة</th>
+                  <th>السعر</th>
+                  <th>الغرف</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#AT-YR101</strong></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">شقة</span></td>
+                  <td>اليرموك</td>
+                  <td>145 م²</td>
+                  <td>520,000 ر.س</td>
+                  <td>٣ غرف</td>
+                  <td><span class="status-pill available"><i class="fas fa-check-circle"></i> متاح</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#AT-SH204</strong></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">شقة</span></td>
+                  <td>الشفا</td>
+                  <td>130 م²</td>
+                  <td>480,000 ر.س</td>
+                  <td>٣ غرف</td>
+                  <td><span class="status-pill available"><i class="fas fa-check-circle"></i> متاح</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#AT-GR309</strong></td>
+                  <td><span style="background: #e8f5e9; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">شقة</span></td>
+                  <td>غرناطة</td>
+                  <td>150 م²</td>
+                  <td>610,000 ر.س</td>
+                  <td>٣ غرف</td>
+                  <td><span class="status-pill available"><i class="fas fa-check-circle"></i> متاح</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#AT-NR550</strong></td>
+                  <td><span style="background: #e3f2fd; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">فيلا</span></td>
+                  <td>النرجس</td>
+                  <td>330 م²</td>
+                  <td>1,180,000 ر.س</td>
+                  <td>٥ غرف</td>
+                  <td><span class="status-pill available"><i class="fas fa-check-circle"></i> متاح</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="info-card" style="margin-top: 20px;">
+            <h4><i class="fas fa-bullseye"></i> تحسين المطابقة مع النظام السريع</h4>
+            <p>مع النظام الجديد، يجب أن تكون بيانات العقارات <strong>مفصلة ودقيقة</strong> لضمان مطابقة أفضل مع الطلبات السريعة.</p>
+            <button class="btn btn-outline" style="margin-top: 12px; width: 100%;">
+              <i class="fas fa-sync-alt"></i> تحديث بيانات العقارات
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-plus-circle"></i> إضافة عقار جديد</h2>
+          </div>
+          
+          <div class="form-grid">
+            <div>
+              <div class="form-group">
+                <label><i class="fas fa-home"></i> نوع العقار</label>
+                <select class="form-control">
+                  <option>شقة</option>
+                  <option>فيلا</option>
+                  <option>دور</option>
+                  <option>محل تجاري</option>
+                  <option>أرض سكنية</option>
+                  <option>استراحة</option>
+                  <option>مكتب</option>
+                  <option>معرض</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> الموقع (الحي / الشارع)</label>
+                <input type="text" class="form-control" placeholder="مثال: الرياض – حي اليرموك – شارع الملك فهد" />
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fas fa-ruler-combined"></i> المساحة (م²)</label>
+                <input type="number" class="form-control" placeholder="مثال: 145" />
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fas fa-tag"></i> السعر (ريال سعودي)</label>
+                <input type="number" class="form-control" placeholder="مثال: 520000" />
+              </div>
+            </div>
+            
+            <div>
+              <div class="form-group">
+                <label><i class="fas fa-bed"></i> عدد الغرف والتفاصيل</label>
+                <textarea class="form-control" placeholder="عدد الغرف، الصالات، دورات المياه، المميزات (مصعد، مواقف، تشطيب فاخر، مطبخ امريكاني...)" rows="6"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fas fa-images"></i> صور العقار</label>
+                <button class="btn btn-outline" style="width: 100%; padding: 14px;">
+                  <i class="fas fa-cloud-upload-alt"></i> رفع صور العقار
+                </button>
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fas fa-hashtag"></i> كلمات دلالية للبحث</label>
+                <input type="text" class="form-control" placeholder="مثال: شقة اليرموك، ٣ غرف، مصعد، تشطيب فاخر" />
+              </div>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 15px; margin-top: 25px;">
+            <button class="btn btn-primary" style="flex: 1; padding: 16px; font-size: 16px;">
+              <i class="fas fa-save"></i> حفظ العقار
+            </button>
+            <button class="btn btn-outline" style="flex: 1; padding: 16px;">
+              <i class="fas fa-times"></i> إلغاء
+            </button>
+          </div>
+          
+          <div class="callout" style="margin-top: 20px;">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>نصيحة:</strong> كلما كانت بيانات العقار أكثر تفصيلاً، كلما زادت فرصة ظهوره في نتائج البحث للطلبات السريعة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network Screen -->
+    <section id="network-screen" class="screen">
+      <div class="layout">
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-network-wired"></i> شبكة المكاتب السريعة</h2>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-bolt"></i> نظام سريع للمكاتب الشريكة</h4>
+            <p>عندما لا يتوفر عقار في قاعدة بيانات مكتب أبو تركي، يمكن البحث فوراً في شبكة المكاتب الشريكة (١٢ مكتباً).</p>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-search"></i> بحث سريع في الشبكة</label>
+            <input type="text" class="form-control" placeholder="أدخل مواصفات البحث: مثال: محل تجاري التحلية ٨٠م² ٣٠٠ ألف" />
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-building"></i> المكاتب المتاحة للبحث</label>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px;">
+              <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; border: 2px solid #ddd;">
+                <div style="font-weight: 700; color: #333;">مكتب الريان</div>
+                <div style="font-size: 12px; color: #666;">متخصص في المحلات التجارية</div>
+                <div style="font-size: 11px; color: var(--primary-dark); margin-top: 5px;"><i class="fas fa-bolt"></i> وقت الاستجابة: ٣ دقائق</div>
+              </div>
+              <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; border: 2px solid #ddd;">
+                <div style="font-weight: 700; color: #333;">مكتب المستقبل</div>
+                <div style="font-size: 12px; color: #666;">متخصص في الشقق</div>
+                <div style="font-size: 11px; color: var(--primary-dark); margin-top: 5px;"><i class="fas fa-bolt"></i> وقت الاستجابة: ٢ دقيقة</div>
+              </div>
+              <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; border: 2px solid #ddd;">
+                <div style="font-weight: 700; color: #333;">مكتب النخبة</div>
+                <div style="font-size: 12px; color: #666;">متخصص في الفلل</div>
+                <div style="font-size: 11px; color: var(--primary-dark); margin-top: 5px;"><i class="fas fa-bolt"></i> وقت الاستجابة: ٥ دقائق</div>
+              </div>
+              <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; border: 2px solid #ddd;">
+                <div style="font-weight: 700; color: #333;">مكتب الوطن</div>
+                <div style="font-size: 12px; color: #666;">متخصص في الأراضي</div>
+                <div style="font-size: 11px; color: var(--primary-dark); margin-top: 5px;"><i class="fas fa-bolt"></i> وقت الاستجابة: ٤ دقائق</div>
+              </div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" onclick="sendToNetwork()" style="width: 100%; padding: 16px; font-size: 17px; font-weight: 700; margin-top: 20px;">
+            <i class="fas fa-bolt"></i> بحث سريع في شبكة المكاتب
+          </button>
+          
+          <p id="network-status" style="font-size: 15px; color: #666; margin-top: 20px; text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <i class="fas fa-info-circle"></i> البحث في الشبكة يستغرق ٢-٥ دقائق فقط. يتم إرسال النتائج مباشرة للعميل.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-tachometer-alt"></i> أداء النظام السريع</h2>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-stopwatch"></i️> توفير الوقت</h4>
+            <p>النظام القديم: محادثة ١٥-٣٠ دقيقة<br>النظام الجديد: طلب ومعالجة ٣-١٠ دقائق فقط</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-user-check"></i️> رضا العملاء</h4>
+            <p>العملاء يفضلون النظام السريع بنسبة ٨٥٪. ٧٠٪ يرسلون طلبات كاملة من المحاولة الأولى.</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-chart-line"></i️> زيادة المبيعات</h4>
+            <p>المسوّقين يستطيعون معالجة ٣-٤ أضعاف الطلبات في نفس الوقت، مما يزيد فرص البيع.</p>
+          </div>
+          
+          <div class="info-card">
+            <h4><i class="fas fa-database"></i️> بيانات أكثر دقة</h4>
+            <p>الطلبات تصل بشكل منظم وكامل، مما يحسن جودة البيانات ودقة المطابقة.</p>
+          </div>
+          
+          <div class="callout" style="background: linear-gradient(135deg, #dcfce7, #f0fdf4); border-color: #16a34a; margin-top: 20px;">
+            <i class="fas fa-trophy"></i>
+            <p><strong>الأفضل للجميع:</strong> العملاء يحصلون على نتائج أسرع، المسوّقين يعملون بكفاءة أعلى، المكتب يبيع أكثر.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===== Screen switching =====
+    const navButtons = document.querySelectorAll(".nav-tabs button");
+    const screens = document.querySelectorAll(".screen");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-screen");
+        screens.forEach((s) => {
+          s.classList.toggle("active", s.id === target);
+        });
+      });
+    });
+
+    // ===== WhatsApp stages (NEW SIMPLIFIED VERSION) =====
+    const stages = [
+      {
+        title: "الخطوة ١: العميل يرسل طلباً كاملاً",
+        desc: "العميل يرسل جميع المواصفات في رسالة واحدة. النظام يستقبل الطلب ويبدأ المعالجة الفورية.",
+        messages: [
+          { 
+            from: "client", 
+            text: "السلام عليكم\n\nأبحث عن:\n- شقة للشراء\n- في حي اليرموك\n- مساحة من 130 إلى 160 متر\n- ميزانية من 450 إلى 650 ألف\n- 3 غرف نوم\n- يفضل يكون فيها مصعد\n\nشكراً", 
+            time: "١٠:١٥ ص" 
+          },
+          {
+            from: "bot",
+            text: "وعليكم السلام ورحمة الله 🌹\nشكراً لك على طلبك الواضح والمفصل.\nجاري الآن استخراج المعلومات والبحث عن أفضل الشقق المطابقة لمواصفاتك...",
+            time: "١٠:١٥ ص"
+          },
+        ],
+      },
+      {
+        title: "الخطوة ٢: النظام يستخرج المعلومات",
+        desc: "ذكاء اصطناعي بسيط يحلل الرسالة ويستخرج: نوع العقار، الموقع، المساحة، الميزانية، عدد الغرف، والمواصفات.",
+        messages: [
+          {
+            from: "bot",
+            text: "✅ تم استخراج معلومات طلبك:\n\n📋 ملخص الطلب:",
+            time: "١٠:١٦ ص"
+          },
+          {
+            from: "bot",
+            text: "",
+            time: "١٠:١٦ ص",
+            isTemplate: true,
+            templateData: {
+              type: "شراء",
+              propertyType: "شقة",
+              location: "حي اليرموك",
+              area: "130-160 م²",
+              budget: "450,000 - 650,000 ر.س",
+              rooms: "3 غرف نوم",
+              features: "مصعد"
+            }
+          },
+          {
+            from: "bot",
+            text: "جاري البحث في قاعدة بيانات مكتب أبو تركي عن الشقق المطابقة...",
+            time: "١٠:١٦ ص"
+          },
+        ],
+      },
+      {
+        title: "الخطوة ٣: عرض النتائج الفورية",
+        desc: "النظام يبحث في قاعدة البيانات ويرسل ٣-٥ عقارات مطابقة خلال دقائق مع تفاصيل كاملة.",
+        messages: [
+          {
+            from: "bot",
+            text: "✅ تم العثور على 3 شقق مطابقة لطلباتك:\n\nنتائج البحث:",
+            time: "١٠:١٨ ص"
+          },
+          {
+            from: "bot",
+            text: "🏢 **الشقة الأولى - مطابقة 95%**\n📍 الموقع: اليرموك، شارع الملك عبدالله\n📏 المساحة: 145 م²\n💰 السعر: 520,000 ر.س\n🛏️ 3 غرف نوم | 🛁 2 دورة مياه | 📈 مصعد\n🔗 التفاصيل: abuturki.com/AT-YR101",
+            time: "١٠:١٨ ص"
+          },
+          {
+            from: "bot",
+            text: "🏢 **الشقة الثانية - مطابقة 85%**\n📍 الموقع: الشفا، شارع الأمير فيصل\n📏 المساحة: 130 م²\n💰 السعر: 480,000 ر.س\n🛏️ 3 غرف نوم | 🛁 2 دورة مياه\n🔗 التفاصيل: abuturki.com/AT-SH204",
+            time: "١٠:١٨ ص"
+          },
+          {
+            from: "bot",
+            text: "🏢 **الشقة الثالثة - مطابقة 90%**\n📍 الموقع: غرناطة، شارع التخصصي\n📏 المساحة: 150 م²\n💰 السعر: 610,000 ر.س\n🛏️ 3 غرف نوم | 🛁 2 دورة مياه | 📈 مصعد | 🚗 مواقف\n🔗 التفاصيل: abuturki.com/AT-GR309",
+            time: "١٠:١٩ ص"
+          },
+          {
+            from: "bot",
+            text: "يمكنك اختيار أي عقار لمعاينة أو التواصل مع مسوّق المكتب على الرقم: ٠٥٥١٢٣٤٥٦٧\n\nمع تحيات مكتب أبو تركي للعقارات 🏠",
+            time: "١٠:١٩ ص"
+          },
+        ],
+      },
+    ];
+
+    let currentStage = 0;
+    const whatsappChat = document.getElementById("whatsapp-chat");
+    const stageTitleEl = document.getElementById("stage-title");
+    const stageDescEl = document.getElementById("stage-desc");
+    const prevStageBtn = document.getElementById("prev-stage");
+    const nextStageBtn = document.getElementById("next-stage");
+    const stageCounter = document.getElementById("stage-counter");
+    const progressFill = document.getElementById("progress-fill");
+
+    function renderStage() {
+      const stage = stages[currentStage];
+      whatsappChat.innerHTML = '<div class="chat-date">اليوم</div>';
+      
+      stage.messages.forEach((m) => {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `message ${m.from === "client" ? "sent" : "received"}`;
+        
+        const bubbleDiv = document.createElement("div");
+        bubbleDiv.className = "message-bubble";
+        
+        if (m.isTemplate && m.templateData) {
+          // Create template message
+          const templateDiv = document.createElement("div");
+          templateDiv.className = "request-template";
+          
+          const title = document.createElement("h4");
+          title.innerHTML = '<i class="fas fa-clipboard-check"></i> معلومات الطلب المستخرجة';
+          templateDiv.appendChild(title);
+          
+          const specsGrid = document.createElement("div");
+          specsGrid.className = "specs-grid";
+          
+          const specs = [
+            { label: "نوع العملية", value: m.templateData.type, icon: "fas fa-handshake" },
+            { label: "نوع العقار", value: m.templateData.propertyType, icon: "fas fa-home" },
+            { label: "الموقع", value: m.templateData.location, icon: "fas fa-map-marker-alt" },
+            { label: "المساحة", value: m.templateData.area, icon: "fas fa-ruler-combined" },
+            { label: "الميزانية", value: m.templateData.budget, icon: "fas fa-tag" },
+            { label: "عدد الغرف", value: m.templateData.rooms, icon: "fas fa-bed" },
+            { label: "مواصفات إضافية", value: m.templateData.features, icon: "fas fa-star" }
+          ];
+          
+          specs.forEach(spec => {
+            if (spec.value) {
+              const specItem = document.createElement("div");
+              specItem.className = "spec-item";
+              
+              const label = document.createElement("div");
+              label.className = "spec-label";
+              label.innerHTML = `<i class="${spec.icon}"></i> ${spec.label}`;
+              
+              const value = document.createElement("div");
+              value.className = "spec-value";
+              value.textContent = spec.value;
+              
+              specItem.appendChild(label);
+              specItem.appendChild(value);
+              specsGrid.appendChild(specItem);
+            }
+          });
+          
+          templateDiv.appendChild(specsGrid);
+          bubbleDiv.appendChild(templateDiv);
+        } else {
+          bubbleDiv.textContent = m.text;
+        }
+        
+        const timeDiv = document.createElement("div");
+        timeDiv.className = "message-time";
+        timeDiv.innerHTML = `
+          <span>${m.time}</span>
+          ${m.from === "client" ? '<i class="fas fa-check-double" style="color: #53bdeb;"></i>' : ''}
+        `;
+        
+        bubbleDiv.appendChild(timeDiv);
+        messageDiv.appendChild(bubbleDiv);
+        whatsappChat.appendChild(messageDiv);
+      });
+      
+      whatsappChat.scrollTop = whatsappChat.scrollHeight;
+
+      stageTitleEl.textContent = stage.title;
+      stageDescEl.textContent = stage.desc;
+      stageCounter.textContent = `${currentStage + 1} / ${stages.length}`;
+      progressFill.style.width = `${((currentStage + 1) / stages.length) * 100}%`;
+
+      prevStageBtn.disabled = currentStage === 0;
+      nextStageBtn.disabled = currentStage === stages.length - 1;
+      
+      if (currentStage === 0) {
+        prevStageBtn.style.opacity = "0.5";
+        prevStageBtn.style.cursor = "not-allowed";
+      } else {
+        prevStageBtn.style.opacity = "1";
+        prevStageBtn.style.cursor = "pointer";
+      }
+      
+      if (currentStage === stages.length - 1) {
+        nextStageBtn.style.opacity = "0.5";
+        nextStageBtn.style.cursor = "not-allowed";
+      } else {
+        nextStageBtn.style.opacity = "1";
+        nextStageBtn.style.cursor = "pointer";
+      }
+    }
+
+    prevStageBtn.addEventListener("click", () => {
+      if (currentStage > 0) {
+        currentStage--;
+        renderStage();
+      }
+    });
+
+    nextStageBtn.addEventListener("click", () => {
+      if (currentStage < stages.length - 1) {
+        currentStage++;
+        renderStage();
+      }
+    });
+
+    renderStage();
+
+    // ===== Matching details logic =====
+    function showMatchingFor(id) {
+      const box = document.getElementById("match-details");
+      if (id === 1) {
+        box.innerHTML = `
+          <h3>طلب ناجي السليم - معالجة سريعة</h3>
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: #333; margin-bottom: 15px;"><i class="fas fa-comment"></i> الرسالة الأصلية:</h4>
+            <div style="background: white; padding: 15px; border-radius: 8px; border-right: 3px solid var(--secondary);">
+              <p style="margin: 0; line-height: 1.6; color: #555;">"السلام عليكم، أبحث عن شقة للشراء في حي اليرموك، مساحة من 130 إلى 160 متر، بميزانية من 450 إلى 650 ألف، 3 غرف نوم، ويفضل يكون فيها مصعد. شكراً"</p>
+            </div>
+          </div>
+          
+          <h4 style="color: var(--secondary-dark); margin-bottom: 15px;"><i class="fas fa-cogs"></i> المعلومات المستخرجة:</h4>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;">
+            <div style="background: #e8f5e9; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-handshake"></i> نوع العملية</div>
+              <div style="font-weight: 700; color: #333;">شراء</div>
+            </div>
+            <div style="background: #e8f5e9; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-home"></i> نوع العقار</div>
+              <div style="font-weight: 700; color: #333;">شقة</div>
+            </div>
+            <div style="background: #e3f2fd; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-map-marker-alt"></i> الموقع</div>
+              <div style="font-weight: 700; color: #333;">اليرموك</div>
+            </div>
+            <div style="background: #e3f2fd; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-ruler-combined"></i> المساحة</div>
+              <div style="font-weight: 700; color: #333;">130-160 م²</div>
+            </div>
+            <div style="background: #fff8e1; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-tag"></i> الميزانية</div>
+              <div style="font-weight: 700; color: #333;">450-650 ألف</div>
+            </div>
+            <div style="background: #fff8e1; padding: 12px; border-radius: 8px;">
+              <div style="font-size: 12px; color: #666;"><i class="fas fa-bed"></i> الغرف</div>
+              <div style="font-weight: 700; color: #333;">3 غرف</div>
+            </div>
+          </div>
+          
+          <h4 style="color: var(--secondary-dark); margin-bottom: 15px;"><i class="fas fa-search"></i️> نتائج البحث:</h4>
+          <p style="color: #666; margin-bottom: 15px;">تم العثور على <strong>3 عقارات مطابقة</strong> خلال <strong>3 دقائق</strong> من استلام الطلب.</p>
+          
+          <button class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">
+            <i class="fas fa-redo"></i️> محاكاة طلب جديد
+          </button>
+        `;
+      }
+    }
+
+    window.showMatchingFor = showMatchingFor;
+
+    // ===== Network send simulation =====
+    function sendToNetwork() {
+      const status = document.getElementById("network-status");
+      const originalText = status.innerHTML;
+      
+      status.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--primary-dark); margin-bottom: 10px;">
+          <div style="background: #d1fae5; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-bolt" style="font-size: 24px; color: var(--primary-dark);"></i>
+          </div>
+          <div>
+            <div style="font-weight: 700; color: var(--primary-dark); font-size: 16px;">بحث سريع جاري...</div>
+            <div style="font-size: 14px; color: #666;">جاري البحث في ٤ مكاتب شريكة</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+          <div style="text-align: center;">
+            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; margin: 0 auto;"></div>
+            <div style="font-size: 12px; margin-top: 5px;">مكتب الريان</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; margin: 0 auto;"></div>
+            <div style="font-size: 12px; margin-top: 5px;">مكتب المستقبل</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; margin: 0 auto;"></div>
+            <div style="font-size: 12px; margin-top: 5px;">مكتب النخبة</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 12px; height: 12px; background: #ddd; border-radius: 50%; margin: 0 auto;"></div>
+            <div style="font-size: 12px; margin-top: 5px;">مكتب الوطن</div>
+          </div>
+        </div>
+        <p style="margin-top: 15px; padding: 12px; background: #f0f9ff; border-radius: 8px; font-size: 14px; text-align: center;">
+          <i class="fas fa-hourglass-half"></i️> الوقت المتوقع: ٢-٥ دقائق
+        </p>
+      `;
+      
+      // Simulate search completion after 3 seconds
+      setTimeout(() => {
+        status.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--primary-dark); margin-bottom: 10px;">
+            <div style="background: #d1fae5; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-check" style="font-size: 24px; color: var(--primary-dark);"></i>
+            </div>
+            <div>
+              <div style="font-weight: 700; color: var(--primary-dark); font-size: 16px;">اكتمل البحث!</div>
+              <div style="font-size: 14px; color: #666;">تم العثور على ٢ عقار في المكتب الشريك</div>
+            </div>
+          </div>
+          <p style="margin-top: 15px; padding: 12px; background: #f0f9ff; border-radius: 8px; font-size: 14px;">
+            <i class="fas fa-paper-plane"></i️> <strong>تم الإرسال:</strong> تم إرسال العقارين للعميل عبر الواتساب خلال ٣ دقائق فقط.
+          </p>
+        `;
+        
+        setTimeout(() => {
+          status.innerHTML = originalText;
+        }, 5000);
+      }, 3000);
+    }
+
+    window.sendToNetwork = sendToNetwork;
+  </script>
+</body>
+</html>
